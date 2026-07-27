@@ -34,7 +34,7 @@ npm run lint       # run oxlint
 ```
 src/
 ├── components/     # Reusable UI building blocks (Button, ServiceCard, Toast, etc.)
-├── data/           # Content as data — services, nav links, testimonials, Odoo info
+├── data/           # Content as data — services, nav links, industry experience, Odoo info
 ├── layouts/        # Navbar, Footer, and the root Layout shell
 ├── lib/            # Framework-agnostic helpers (e.g. contact form validation)
 ├── pages/          # Route-level page components
@@ -42,18 +42,21 @@ src/
 └── types/          # Shared TypeScript types
 ```
 
-Content that repeats across the UI (services, nav links, Odoo modules,
-testimonials, stats, values) lives in `src/data/*.ts` and is mapped over by
-components — update the data files to change copy without touching JSX.
+Content that repeats across the UI (services, nav links, Odoo modules, industry
+experience, values) lives in `src/data/*.ts` and is mapped over by components —
+update the data files to change copy without touching JSX. Company contact
+details, the tagline, and the mission/vision statements all live in
+`src/data/company.ts`; the combined years-of-experience figures shown on the
+Home, About, and Odoo Partnership pages live in `src/data/experience.ts`.
 
 ## Pages
 
 | Route                | Description                                                            |
 | --------------------- | ------------------------------------------------------------------------ |
-| `/`                   | Home — hero, stats, services, Odoo highlight, why-choose-us, testimonials, CTA |
-| `/about`              | Company story, mission & vision, values, team                          |
+| `/`                   | Home — hero, combined industry experience, services, Odoo highlight, why-choose-us, CTA |
+| `/about`              | Company story, mission & vision, combined industry experience, values, team |
 | `/services`           | Full grid of service detail cards                                      |
-| `/odoo-partnership`   | Flagship Odoo ERP page — modules, process, industries, why partner     |
+| `/odoo-partnership`   | Flagship Odoo ERP page — modules, process, partnership pillars, industries |
 | `/contact`            | Contact form (client-side validated) with company info and map placeholder |
 
 ## Notes

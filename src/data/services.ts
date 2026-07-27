@@ -2,11 +2,10 @@ import {
   Building2,
   Globe,
   Smartphone,
-  FlaskConical,
+  Puzzle,
+  Workflow,
   Compass,
-  Rocket,
   Boxes,
-  Users,
   BrainCircuit,
 } from 'lucide-react'
 import type { Service } from '../types'
@@ -37,12 +36,20 @@ export const services: Service[] = [
     icon: Smartphone,
   },
   {
-    slug: 'research-and-development',
-    title: 'Research and Development',
-    description: 'Driving innovation through continuous exploration and development.',
+    slug: 'customized-software-solution',
+    title: 'Customized Software Solution',
+    description: 'Software shaped around your processes instead of the other way around.',
     longDescription:
-      'Our R&D team explores emerging technologies and validates new product ideas through rapid prototyping, giving you a low-risk path to test what is next for your business.',
-    icon: FlaskConical,
+      'When off-the-shelf products only get you part of the way, we build the missing pieces — custom modules, internal tools, integrations, and reporting designed around your exact processes, and maintained so they keep fitting as your business changes.',
+    icon: Puzzle,
+  },
+  {
+    slug: 'workflow-automation-and-designing',
+    title: 'Workflow Automation and Designing',
+    description: 'Mapping, redesigning, and automating the processes that slow your team down.',
+    longDescription:
+      'We map how work moves through your business today, redesign the steps that create delays or duplicate effort, and automate the rest — approvals, handovers, notifications, and reporting — so your team spends its time on decisions rather than data entry.',
+    icon: Workflow,
   },
   {
     slug: 'ai-services',
@@ -53,20 +60,12 @@ export const services: Service[] = [
     icon: BrainCircuit,
   },
   {
-    slug: 'it-strategic-consultancy',
-    title: 'IT Strategic Consultancy',
-    description: 'Strategic guidance for leveraging technology to achieve your business goals.',
+    slug: 'it-consultancy',
+    title: 'IT Consultancy',
+    description: 'Practical guidance on the technology decisions that shape your business.',
     longDescription:
-      'We work alongside your leadership team to build a technology roadmap that aligns IT investment with business outcomes — covering architecture, tooling, security, and team structure.',
+      'We work alongside your leadership team to build a technology roadmap that aligns IT investment with business outcomes — covering architecture, tooling, security, and team structure, with honest advice on what to build, what to buy, and what to leave alone.',
     icon: Compass,
-  },
-  {
-    slug: 'incubation',
-    title: 'Incubation',
-    description: 'Nurturing ideas and fostering growth for a thriving future.',
-    longDescription:
-      'From concept to MVP, we partner with founders and internal innovation teams to turn early-stage ideas into fundable, buildable products — combining strategy, design, and engineering.',
-    icon: Rocket,
   },
   {
     slug: 'odoo-erp-solutions',
@@ -76,13 +75,5 @@ export const services: Service[] = [
       'As an official Odoo partner, we deliver end-to-end ERP implementations, custom module development, third-party integrations, and ongoing support across the full Odoo suite.',
     icon: Boxes,
     flagship: true,
-  },
-  {
-    slug: 'build-your-engineering-team',
-    title: 'Build Your Engineering Team',
-    description: 'Bringing top-notch talent onboard to accelerate project delivery.',
-    longDescription:
-      'Need to scale fast? We embed vetted engineers, designers, and project managers directly into your team — or assemble a dedicated squad to own delivery end-to-end.',
-    icon: Users,
   },
 ]

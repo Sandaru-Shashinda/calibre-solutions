@@ -3,7 +3,9 @@ import { Target, Eye, Users } from 'lucide-react'
 import { SectionHeading } from '../components/SectionHeading'
 import { CtaBand } from '../components/CtaBand'
 import { PageMeta } from '../components/PageMeta'
-import { values, teamPlaceholder } from '../data/company'
+import { values, teamPlaceholder, companyMission, companyVision } from '../data/company'
+import { industryExperience } from '../data/experience'
+import { AnimatedCounter } from '../components/AnimatedCounter'
 import { PageHero } from '../components/PageHero'
 
 export default function About() {
@@ -91,11 +93,7 @@ export default function About() {
               <Target className="h-6 w-6" aria-hidden="true" />
             </div>
             <h3 className="text-2xl text-navy-950">Our Mission</h3>
-            <p className="text-navy-600">
-              To engineer software that measurably improves how our clients operate —
-              delivered with the transparency, craftsmanship, and technical rigor that
-              earns long-term trust.
-            </p>
+            <p className="text-navy-600">{companyMission}</p>
           </motion.div>
 
           <motion.div
@@ -109,11 +107,51 @@ export default function About() {
               <Eye className="h-6 w-6" aria-hidden="true" />
             </div>
             <h3 className="text-2xl text-navy-950">Our Vision</h3>
-            <p className="text-navy-600">
-              To be the technology partner growing businesses turn to first — known for
-              bespoke engineering and the deepest Odoo ERP expertise in the markets we serve.
-            </p>
+            <p className="text-navy-600">{companyVision}</p>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Combined industry experience */}
+      <section className="relative overflow-hidden bg-navy-950 py-24">
+        <div className="absolute inset-0 bg-grid-pattern bg-[size:44px_44px]" aria-hidden="true" />
+        <div className="container-page relative flex flex-col gap-14">
+          <SectionHeading
+            eyebrow="Combined Industry Experience"
+            title="Experience that spans every function of your business"
+            description="Our consultants and engineers bring decades of combined, hands-on experience across the disciplines an ERP and software partner has to genuinely understand."
+            dark
+          />
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {industryExperience.map((item, index) => {
+              const Icon = item.icon
+              const isPlum = index % 3 === 1
+              return (
+                <motion.div
+                  key={item.area}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.5, delay: index * 0.06, ease: 'easeOut' }}
+                  className="flex items-center gap-5 rounded-2xl bg-white/5 p-6 backdrop-blur"
+                >
+                  <span
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 ${
+                      isPlum ? 'text-plum-300' : 'text-gold-400'
+                    }`}
+                  >
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <div className="flex flex-col">
+                    <span className="font-display text-3xl font-extrabold text-white">
+                      <AnimatedCounter value={item.years} suffix="+" />
+                    </span>
+                    <span className="text-sm text-navy-200">Years in {item.area}</span>
+                  </div>
+                </motion.div>
+              )
+            })}
+          </div>
         </div>
       </section>
 

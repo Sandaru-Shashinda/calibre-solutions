@@ -20,18 +20,13 @@ export interface WhyChooseUsItem {
   icon: LucideIcon
 }
 
-export interface Testimonial {
-  name: string
-  role: string
-  company: string
-  quote: string
-  initials: string
-}
-
-export interface Stat {
-  label: string
-  value: number
-  suffix: string
+/** A business area with the team's combined years of experience in it. */
+export interface ExperienceArea {
+  /** Combined years of experience, rendered as `{years}+`. */
+  years: number
+  /** Business area name, e.g. "Accounting & Finance". */
+  area: string
+  icon: LucideIcon
 }
 
 export interface OdooModule {

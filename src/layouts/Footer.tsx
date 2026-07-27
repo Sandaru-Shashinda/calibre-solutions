@@ -22,7 +22,9 @@ export function Footer() {
           {/* Company info */}
           <div className="flex flex-col gap-4 lg:col-span-1">
             <Logo dark />
-            <p className="text-sm leading-relaxed text-navy-300">{companyInfo.tagline}</p>
+            <p className="text-sm font-semibold leading-relaxed text-navy-200">
+              {companyInfo.tagline}
+            </p>
             <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-gold-500/30 bg-gold-500/10 px-3 py-1 text-xs font-semibold text-gold-400">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
               Official Odoo Partner

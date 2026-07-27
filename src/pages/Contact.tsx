@@ -8,7 +8,7 @@ const contactDetails = [
   { icon: MapPin, label: 'Office', value: companyInfo.address },
   { icon: Phone, label: 'Phone', value: companyInfo.phone, href: `tel:${companyInfo.phone.replace(/[^\d+]/g, '')}` },
   { icon: Mail, label: 'Email', value: companyInfo.email, href: `mailto:${companyInfo.email}` },
-  { icon: Clock, label: 'Business Hours', value: 'Mon – Fri, 9:00 AM – 6:00 PM CT' },
+  { icon: Clock, label: 'Business Hours', value: companyInfo.businessHours },
 ]
 
 export default function Contact() {

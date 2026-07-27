@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ShieldCheck, CheckCircle2 } from 'lucide-react'
+import { ShieldCheck, CheckCircle2, Briefcase, Wallet, Handshake, Lightbulb } from 'lucide-react'
 import { PageHero } from '../components/PageHero'
 import { PageMeta } from '../components/PageMeta'
 import { SectionHeading } from '../components/SectionHeading'
@@ -12,23 +12,56 @@ import {
   odooServiceOfferings,
   odooKeyFeatures,
 } from '../data/odoo'
+import { industryExperience } from '../data/experience'
 
-const whyPartnerReasons = [
+/** The four pillars of the Odoo partnership offer, each with a lead-in, proof points, and a close. */
+const partnershipPillars = [
   {
-    title: 'Certified expertise',
-    description: 'Our consultants and engineers are trained across the full Odoo application suite, from functional configuration to custom module development.',
+    title: 'Industry Knowledge that gives you an advantage',
+    icon: Briefcase,
+    items: industryExperience.map((item) => `${item.years}+ Years in ${item.area}`),
+    outro:
+      'We understand your processes, terminology and business challenges — making requirement gathering faster, smoother and more accurate.',
   },
   {
-    title: 'Business-first approach',
-    description: 'We start with your processes, not the software — configuring Odoo to match how your business runs, not the reverse.',
+    title: 'Business Friendly Pricing',
+    icon: Wallet,
+    intro: 'Launching your ERP journey should not strain your budget.',
+    items: [
+      '1 Year Free Annual Software Maintenance',
+      'Exclusive Launch Discounts',
+      'Flexible instalment-based pricing',
+      'Transparent Pricing with no hidden costs',
+    ],
+    outro: 'Invest in growth today while paying at a pace that works for your business.',
   },
   {
-    title: 'Transparent delivery',
-    description: 'Fixed milestones, clear reporting, and no surprise scope — you always know exactly where your implementation stands.',
+    title: 'Your Success is our Priority',
+    icon: Handshake,
+    intro: 'We build long-term partnerships that go beyond go-live.',
+    items: [
+      'Long-term Partnership',
+      'Dedicated Support',
+      'Fast Response Times',
+      'Continuous Improvements',
+      'Proactive Communication',
+    ],
+    outro:
+      'Your success is our success, and we are committed to helping your business grow every step of the way.',
   },
   {
-    title: 'Long-term support',
-    description: 'We stay on after go-live, with support plans and version upgrade paths that protect your investment for years.',
+    title: 'You Imagine It, We Build It',
+    icon: Lightbulb,
+    intro:
+      'No two businesses operate the same way. That\'s why we create solutions tailored specifically to your workflows.',
+    items: [
+      'Odoo ERP Customization',
+      'Business Process Consulting',
+      'Custom Development',
+      'Third Party Integrations',
+      'Reports & Dashboards',
+    ],
+    outro: 'Let\'s build an ERP solution that works the way your business does.',
   },
 ]
 
@@ -239,43 +272,56 @@ export default function OdooPartnership() {
 
       {/* Why partner with us */}
       <section className="bg-white py-24">
-        <div className="container-page grid grid-cols-1 gap-14 lg:grid-cols-2 lg:items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="flex flex-col gap-5"
-          >
-            <span className="text-xs font-bold uppercase tracking-widest text-gold-600">
-              Why Partner With Us
-            </span>
-            <h2 className="text-3xl text-navy-950 sm:text-4xl">
-              Odoo expertise, delivered with real accountability
-            </h2>
-            <p className="text-navy-600">
-              Plenty of firms can install Odoo. Fewer can configure it to fit a business
-              precisely, migrate historical data cleanly, and stay on to support it as your
-              needs evolve. That full-lifecycle accountability is what our Odoo partnership
-              is built around.
-            </p>
-          </motion.div>
+        <div className="container-page flex flex-col gap-14">
+          <SectionHeading
+            eyebrow="Why Partner With Us"
+            title="Odoo expertise, delivered with real accountability"
+            description="Plenty of firms can install Odoo. Fewer can configure it to fit a business precisely, price it fairly, and stay on to support it as your needs evolve."
+          />
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {whyPartnerReasons.map((reason, index) => (
-              <motion.div
-                key={reason.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.5, delay: index * 0.06, ease: 'easeOut' }}
-                className="flex flex-col gap-2 rounded-2xl border border-navy-100 bg-navy-50 p-6"
-              >
-                <CheckCircle2 className="h-5 w-5 text-gold-600" aria-hidden="true" />
-                <h3 className="text-base font-bold text-navy-950">{reason.title}</h3>
-                <p className="text-sm text-navy-600">{reason.description}</p>
-              </motion.div>
-            ))}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {partnershipPillars.map((pillar, index) => {
+              const Icon = pillar.icon
+              const isPlum = index % 2 === 1
+              return (
+                <motion.div
+                  key={pillar.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.5, delay: (index % 2) * 0.08, ease: 'easeOut' }}
+                  className="flex h-full flex-col gap-5 rounded-3xl border border-navy-100 bg-navy-50 p-8 transition-shadow hover:shadow-card"
+                >
+                  <div
+                    className={`flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 ${
+                      isPlum ? 'text-plum-400' : 'text-gold-400'
+                    }`}
+                  >
+                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  </div>
+
+                  <h3 className="text-xl font-bold text-navy-950">{pillar.title}</h3>
+
+                  {pillar.intro && <p className="text-sm text-navy-600">{pillar.intro}</p>}
+
+                  <ul className="flex flex-1 flex-col gap-2.5">
+                    {pillar.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-sm text-navy-800">
+                        <CheckCircle2
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${isPlum ? 'text-plum-500' : 'text-gold-600'}`}
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <p className="border-t border-navy-200/60 pt-4 text-sm font-medium text-navy-700">
+                    {pillar.outro}
+                  </p>
+                </motion.div>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -286,7 +332,7 @@ export default function OdooPartnership() {
           <SectionHeading
             eyebrow="Industries Served"
             title="Odoo implementations across sectors"
-            description="We've deployed Odoo for businesses with very different operational needs — each configuration built around the industry's specific workflows."
+            description="We are experts in deploying Odoo for businesses with very different operational needs — each configuration built around the industry's specific workflows."
           />
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {odooIndustries.map((industry, index) => {

@@ -34,20 +34,21 @@ export function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease: 'easeOut' }}
-          className="max-w-3xl text-4xl text-white sm:text-5xl lg:text-6xl"
+          className="max-w-4xl text-5xl text-white sm:text-6xl lg:text-7xl"
         >
-          Software engineering that gives your business a competitive edge
+          Expanding Your Horizons
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
-          className="max-w-2xl text-lg text-navy-200"
+          className="max-w-3xl text-lg text-navy-200"
         >
-          Calibre Software Solutions designs, builds, and scales enterprise software, web
-          and mobile products, and Odoo ERP systems — engineered for measurable business
-          outcomes, not just delivered code.
+          Our mission is to empower businesses with exceptional digital experiences through
+          tailored solutions that go beyond standard implementation. By combining innovation,
+          expertise, and a unified technology platform, we help organizations streamline
+          operations, unlock growth, and confidently achieve their business goals.
         </motion.p>
 
         <motion.div

@@ -6,8 +6,11 @@ import { odooModules } from '../../data/odoo'
 
 const highlights = [
   'Certified Odoo implementation partner',
-  'End-to-end delivery: strategy, build, migration, support',
-  'Deep expertise across CRM, Accounting, Inventory & Manufacturing',
+  'Industry experience that understands your business',
+  'Exclusive discounts and flexible installment plans',
+  'Dedicated to long-term partnerships',
+  'Tailored solutions built around your workflows',
+  'End-to-end guidance, from strategy through to support',
 ]
 
 /** Home page highlight banner for the Odoo ERP partnership — the flagship offering. */
